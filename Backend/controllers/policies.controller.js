@@ -1,5 +1,14 @@
+/**
+ * File: policies.controller.js
+ * Author: Pragati Naruka (pragati.naruka@antrazal.com)
+ * Company: Antrazal
+ * Date: 12-12-2025
+ * Description: Handles policy-related operations
+ */
 import pool from "../Connection/db.js";
-
+/**
+ * Create a new policy for a patient
+ */
 export const createPolicy = async (req,res) =>{
     try {
       const {patient_id, policy_number, plan_name, sum_insured, start_date, end_date, status} = req.body; 
@@ -35,6 +44,9 @@ export const createPolicy = async (req,res) =>{
         console.log(error);
     }
 }
+/**
+ * Get all policies of a specific patient
+ */
 
 export const getPoliciesByPatient = async (req,res) =>{
     try {
@@ -45,7 +57,9 @@ export const getPoliciesByPatient = async (req,res) =>{
         console.log(error);
     }
 }
-
+/**
+ * Get overall policy status counts
+ */
 export const statusOfPolicies = async(req,res) =>{
     try {
         const sql = `SELECT
@@ -63,6 +77,9 @@ export const statusOfPolicies = async(req,res) =>{
         })
     }
 }
+/**
+ * Cancel a policy
+ */
 export const cancelPolicy = async (req,res) =>{
     try {
         const id = req.params.id;
@@ -88,6 +105,9 @@ export const cancelPolicy = async (req,res) =>{
         }) 
     }
 }
+/**
+ * Renew a policy for one year
+ */
 export const renewPolicy = async (req, res) => {
     try {
         const id = req.params.id;
