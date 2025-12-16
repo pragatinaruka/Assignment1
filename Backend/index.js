@@ -1,3 +1,10 @@
+/**
+ * File: server.js
+ * Author: Pragati Naruka (pragati.naruka@antrazal.com)
+ * Company: Antrazal
+ * Date: 12-12-2025
+ * Description: Entry point for HealthSure backend server
+ */
 import express from "express"
 import dotenv from "dotenv"
 import cors from "cors"
@@ -8,12 +15,13 @@ dotenv.config();
 const app = express();
 
 const PORT = process.env.PORT || 3000;
-
+/* Middlewares */
 app.use(cors());
 app.use(express.json());
+/* API Routes */
 app.use("/patients",patientRoutes);
 app.use("/policies",policyRoutes);
-
+/* Health check route */
 app.get("/",(req,res)=>{
    return res.json({
    success: true,

@@ -1,3 +1,17 @@
+/*
+*********************************************************************************************************
+ *  @File Name      :   index.js 
+ *  @Author         :   Pragati Naruka (pragati.naruka@antrazal.com)
+ *  @Company        :   Antrazal
+ *  @Date           :   12-12-2025
+ *  @Description    :   HealthSure Policy Operations Dashboard UI and Client Logic
+ *
+ *******************************************************************************************************
+ *  JIRA ID     Developer                                   TITLE
+ *  EZ-5        Pragati Naruka (pragati.naruka@antrazal.com) Progressive add products LWC component development
+ *********************************************************************************************************
+*/
+
 // Fetching all data here 
 let currentPatientId = null;
 const url = "http://localhost:8000";
@@ -44,6 +58,19 @@ const handlePatientClick = (patientId) =>{
   getPatientById(patientId);
   getPoliciesByPatient(patientId);
 }
+
+/*
+*********************************************************
+ *  @Method Name    :   getPatients
+ *  @Author         :   Pragati Naruka (pragati.naruka@antrazal.com)
+ *  @Company        :   Antrazal
+ *  @Description    :   Fetches all patients and renders them in the left panel list
+ *  @Param          :   None
+ *  @Return         :   void
+*********************************************************
+*/
+
+
 
 const getPatients = async () =>{
   const res = await fetch(`${url}/patients`);
@@ -199,6 +226,19 @@ const renewPolicy = async (policyId,patientId) =>{
   console.log(data);
 
 }
+
+/*
+*********************************************************
+ *  @Method Name    :   addPatient
+ *  @Author         :   Pragati Naruka (pragati.naruka@antrazal.com)
+ *  @Company        :   Antrazal
+ *  @Description    :   Creates a new patient and refreshes patient list
+ *  @Param          :   None
+ *  @Return         :   Newly created patient ID
+*********************************************************
+*/
+
+
 
 const addPatient = async () => {
   const patientData = {
